@@ -13,6 +13,7 @@ import com.testrium.manager.repository.ProjectRepository;
 import com.testrium.manager.repository.TestCaseRepository;
 import com.testrium.manager.repository.TestModuleRepository;
 import com.testrium.manager.repository.UserRepository;
+import com.testrium.manager.util.TagNormalizer;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -192,12 +193,7 @@ public class TestCaseService {
     }
 
     private Set<String> normalizeTags(List<String> tags) {
-        if (tags == null) return new HashSet<>();
-        return tags.stream()
-                .filter(t -> t != null && !t.isBlank())
-                .map(t -> t.toLowerCase().trim())
-                .filter(t -> t.length() <= 50)
-                .collect(Collectors.toSet());
+        return TagNormalizer.normalizeTags(tags);
     }
 
     private User getCurrentUser() {
