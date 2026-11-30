@@ -78,14 +78,14 @@ onUnmounted(() => {
 
 // ── Data ──────────────────────────────────────────────────────
 const features = [
-  { icon: '🧪', title: 'Test Case Management',  desc: 'Create and organize test cases with steps, expected results, priorities, and types. Bulk import via Excel or CSV.' },
-  { icon: '▶️', title: 'Test Run Execution',     desc: 'Execute tests individually or in bulk. Track real-time progress, record results, comments, and execution time.' },
-  { icon: '⚡', title: 'Bulk Operations',        desc: 'Select multiple executions and update their status in one action. Save hours during large test runs.' },
+  { icon: '🧪', title: 'Test Case Management',  desc: 'Write test cases with steps, expected results, priorities and tags. Import from Excel or CSV, export back to Excel.' },
+  { icon: '▶️', title: 'Test Run Execution',     desc: 'Execute tests one by one or in bulk, track live progress, and clone a run for the next sprint in one click.' },
+  { icon: '🔔', title: 'Notifications',          desc: 'Email, Slack and Microsoft Teams alerts when a test run is assigned or completed. Configured per project.' },
   { icon: '🔗', title: 'JIRA Integration',       desc: 'File bugs directly from failed test executions. Configurable per project with encrypted API token storage.' },
-  { icon: '📊', title: 'Reports & Analytics',    desc: 'Generate PDF and Excel reports with charts. Track trends, pass rates, and metrics across projects.' },
+  { icon: '📊', title: 'Reports & Analytics',    desc: 'PDF and Excel reports with charts, trend analysis, and a cross-project Overview with KPIs for every project.' },
   { icon: '🤖', title: 'Automation API',         desc: 'RESTful API for Selenium, RestAssured, Playwright and more. Fetch test data and post results programmatically.' },
-  { icon: '🗂️', title: 'Test Data Management',  desc: 'Store environment-specific data (DEV/QA/STAGING/PROD) in KEY_VALUE, JSON, CSV, or XML format.' },
-  { icon: '🔒', title: 'Role-Based Access',      desc: 'Admin and User roles with project-level permissions. JWT authentication with BCrypt password encryption.' },
+  { icon: '🗂️', title: 'Test Data Management',  desc: 'Store environment-specific data (DEV/QA/STAGING/PROD) as key-value pairs, JSON or CSV.' },
+  { icon: '🔒', title: 'Role-Based Access',      desc: 'Admins, leads and members, each seeing only their own projects. JWT authentication and BCrypt-hashed passwords.' },
   { icon: '🐳', title: 'Docker Ready',           desc: 'Single Docker image. Full stack — app and database — with one docker compose up. No setup required.' },
 ]
 
@@ -120,7 +120,7 @@ const personas = [
     role: 'QA Manager',
     tagline: 'Visibility across every release.',
     desc: 'Track real-time pass rates, view trend metrics across multiple test runs, and share polished PDF or Excel reports with stakeholders in one click.',
-    perks: ['Metrics & trend dashboard', 'PDF and Excel reports', 'Role-based team access'],
+    perks: ['Cross-project Overview', 'PDF and Excel reports', 'Slack / Teams notifications'],
   },
 ]
 
@@ -128,7 +128,7 @@ const faqs = [
   { q: '💰 Is Testrium free?',
     a: 'Yes. Testrium is completely free to self-host. There are no per-user fees, no seat limits, and no feature paywalls. You run it on your own infrastructure.' },
   { q: '🔓 Is it open source?',
-    a: 'Yes. The full source code is on GitHub. You can inspect it, fork it, and contribute to it.' },
+    a: 'Yes. Testrium is licensed under Apache 2.0, and the full source code is on GitHub. You can inspect it, fork it, and contribute to it.' },
   { q: '👩‍💻 Who is it for?',
     a: 'QA Engineers, QA Managers, Automation Engineers, and Development Teams who want structured test management without expensive SaaS tools.' },
   { q: '☁️ Do I need cloud infrastructure?',
@@ -145,10 +145,10 @@ const faqs = [
 
 const terminalLines = [
   { prompt: '$', text: 'curl -O https://raw.githubusercontent.com/testrium/testrium/master/docker-compose.yml', comment: false },
-  { prompt: '$', text: 'curl -O https://raw.githubusercontent.com/testrium/testrium/master/.env.example', comment: false },
-  { prompt: '$', text: 'cp .env.example .env', comment: false },
+  { prompt: '$', text: 'curl -o .env https://raw.githubusercontent.com/testrium/testrium/master/.env.example', comment: false },
+  { prompt: '',  text: '# Set JWT_SECRET and the MySQL passwords in .env', comment: true },
   { prompt: '$', text: 'docker compose up -d', comment: false },
-  { prompt: '',  text: '# Open http://localhost:8080 → login → start testing 🚀', comment: true },
+  { prompt: '',  text: '# Open http://localhost → create your admin → start testing 🚀', comment: true },
 ]
 </script>
 
@@ -209,7 +209,7 @@ const terminalLines = [
         <div class="stat-divider" aria-hidden="true" />
         <div class="stat-item">
           <span class="stat-val">Open source</span>
-          <span class="stat-label">Full code on GitHub, MIT-style</span>
+          <span class="stat-label">Apache 2.0, full code on GitHub</span>
         </div>
         <div class="stat-divider" aria-hidden="true" />
         <div class="stat-item">

@@ -1,45 +1,44 @@
 # Reports & Analytics
 
-Generate detailed reports and track quality trends over time.
+See how testing is going in one project or across all of them, and share reports with stakeholders.
 
-## Dashboard
+## Overview (all projects)
 
-The main dashboard shows a real-time summary across all your projects:
-- Total test cases
-- Active test runs
-- Overall pass/fail rate
-- Recent activity
+The **Overview** page in the top navigation shows everything you have access to in one place. Admins see all projects; leads and members see the projects they belong to.
 
-## Project Metrics
+- **KPI cards:** projects, test cases, test runs, team members and overall pass rate
+- **Charts:** test run status, priority distribution and automation coverage
+- **Per-Project Comparison:** test cases vs. test runs for your top projects
+- **Project Breakdown:** a table with each project's pass rate
+- **Recent Test Runs:** the last 10 runs across all projects. Click one to open it.
 
-Drill into any project to see:
-- Test case counts by status, priority, and type
-- Execution trends over time
-- Module-level pass/fail breakdown
-- Team member contribution
+## Metrics (one project)
+
+The **Metrics** page drills into a single project or application:
+
+- Total test cases, broken down by priority
+- **Automation coverage:** automated vs. manual
+- **Regression coverage:** how much of the suite is flagged for regression
 
 ## Test Run Reports
 
-For any completed test run, generate a detailed report with:
-- Summary (total, pass, fail, blocked, skipped)
-- Pie chart of results distribution
-- Per-module breakdown
-- Execution timeline
+On the **Reports** page, pick a test run to see:
+- Totals: test cases, passed, failed, skipped, and pass rate
+- An execution distribution chart
+- **Trend Analysis Over Time:** how pass rates move across runs in a project
 
 ## Export Formats
 
 | Format | Contents |
 |---|---|
-| **PDF** | Summary, charts, and execution table — ready to share with stakeholders |
-| **Excel** | Full data with all execution details — useful for further analysis |
-
-## Trend Analysis
-
-Track quality over time with trend charts:
-- Pass rate per week/month
-- Test execution velocity
-- Defect discovery rate
+| **PDF** | Summary, charts and the execution table, ready to share with stakeholders |
+| **Excel** | Full data with every execution detail, for further analysis |
+| **Both** | PDF and Excel in one go |
 
 ## Custom Report Names
 
-Reports can be named before export, making it easy to organize by sprint, release, or test cycle.
+Give a report a name before you export it, such as a sprint, release or test cycle. The name is used as the PDF title and the file name.
+
+## Report Templates
+
+Save the report settings you use often as a template, so the next report takes one click.

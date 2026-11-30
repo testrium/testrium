@@ -4,17 +4,22 @@ File bugs directly from failed test executions without leaving Testrium.
 
 ## Setup
 
-1. Go to your **Project Settings**
-2. Open the **JIRA Configuration** tab
+An admin sets up JIRA once per project:
+
+1. On the **Dashboard**, find the project card
+2. Click the **JIRA Settings** icon
 3. Enter your JIRA details:
 
 | Field | Description |
 |---|---|
 | **JIRA URL** | `https://your-domain.atlassian.net` |
-| **Project Key** | e.g. `QA`, `BUG` |
-| **Username** | Your JIRA account email |
-| **API Token** | Generate at [id.atlassian.com/manage-profile/security/api-tokens](https://id.atlassian.com/manage-profile/security/api-tokens) |
+| **JIRA Project Key** | e.g. `QA`, `BUG` |
+| **JIRA Username (Service Account)** | The email of the JIRA account that files the bugs. A service account is best. |
+| **JIRA API Token** | Generate one at [id.atlassian.com/manage-profile/security/api-tokens](https://id.atlassian.com/manage-profile/security/api-tokens) |
 | **Default Issue Type** | e.g. `Bug`, `Task` |
+| **Default Priority** | Priority given to new bugs |
+
+4. Make sure **Enable JIRA integration for this project** is ticked, then save.
 
 ::: tip API Token Security
 JIRA API tokens are encrypted with AES-128 before being stored in the database. The encryption key is configurable via the `JIRA_ENCRYPTION_KEY` environment variable.
@@ -23,15 +28,13 @@ JIRA API tokens are encrypted with AES-128 before being stored in the database. 
 ## Creating a Bug
 
 1. In a test run, find a **FAIL** execution
-2. Click **Create JIRA Issue**
-3. The issue is pre-filled with:
-   - Test case title as the summary
-   - Steps to reproduce
-   - Actual result
-   - Environment info
-4. Confirm and the issue is created in your JIRA project
+2. Click **Create JIRA Bug**
+3. The bug is pre-filled with:
+   - **Summary:** `Test Failed: <test case title>`
+   - **Description:** the actual result you recorded
+4. Edit the text if you like, then click **Create Bug**. The issue is created in your JIRA project.
 
-The JIRA ticket ID is saved back to the test execution as a **Defect Reference**.
+The new JIRA key (e.g. `BUG-123`) is filled into the execution's **Defect Reference** field, so you can always trace a failure back to its bug.
 
 ## Per-Project Configuration
 
