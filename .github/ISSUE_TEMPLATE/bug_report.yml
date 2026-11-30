@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in Testrium isn't working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search [existing issues](https://github.com/testrium/testrium/issues) first.
+        **Security problems:** don't file them here. See the [security policy](https://github.com/testrium/testrium/security/policy).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Testrium version
+      description: The Docker image tag you run (for example `2.2.1`), or the commit if you build from source.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run Testrium?
+      options:
+        - Docker Compose
+        - Docker image (other setup)
+        - From source
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: e.g. Chrome 131 on Windows 11
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant backend logs (`docker compose logs app`) or browser console errors. Remove any secrets first.
+      render: shell

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/testrium/testrium/discussions
+    about: Ask a question or discuss an idea in GitHub Discussions.
+  - name: Report a security vulnerability
+    url: https://github.com/testrium/testrium/security/advisories/new
+    about: Report security problems privately. Please don't open a public issue.
+  - name: Documentation
+    url: https://testrium.github.io/testrium/
+    about: Setup, configuration and feature guides.

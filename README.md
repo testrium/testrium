@@ -110,7 +110,7 @@ The full docs are at **[testrium.github.io/testrium](https://testrium.github.io/
 
 ## Contributing
 
-New contributors are very welcome. You don't have to be an expert, and small fixes count.
+New contributors are very welcome. You don't have to be an expert, and small fixes count. The full guide is in [CONTRIBUTING.md](./CONTRIBUTING.md), and everyone taking part follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 **1. Pick something to work on.** Issues labeled [`good first issue`](https://github.com/testrium/testrium/labels/good%20first%20issue) are a good start. Comment on the issue so others know you're on it.
 
@@ -176,7 +176,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for what has already shipped.
 
 - **Questions and ideas:** [GitHub Discussions](https://github.com/testrium/testrium/discussions)
 - **Bugs:** [open an issue](https://github.com/testrium/testrium/issues)
-- **Security issues:** [open an issue](https://github.com/testrium/testrium/issues), but leave out exploit details until a maintainer replies
+- **Security issues:** report them privately, see the [security policy](./SECURITY.md)
 
 ---
 
