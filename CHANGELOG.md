@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docs site brought up to date with 2.x: setup steps match the README (default port 80, CORS for servers, version pinning), the configuration reference matches what the app reads, and the API page shows the correct bulk-update request
 - Docs site uses the new Testrium logo and favicon, and shares with a link-preview image; the nav version is read from `package.json`
 - Docs home page hero shows a real dashboard screenshot instead of the old illustration, and starts at the top of the page without the large blank band above it
+- Docs home page: the bottom call-to-action badge and trust line are readable in light mode, and the stats band shows as 4 columns, or 2 × 2 on narrower screens, instead of leaving "1 command" alone on its own row
 
 ### Fixed
 - Global SMTP settings (admin Settings page, then `MAIL_SMTP_*` variables) are now used to send email. Verification emails use them first; test run emails fall back to them when a project has no SMTP of its own

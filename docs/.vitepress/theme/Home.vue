@@ -217,17 +217,14 @@ const terminalLines = [
           <span class="stat-val">$0</span>
           <span class="stat-label">Forever free, no seat limits</span>
         </div>
-        <div class="stat-divider" aria-hidden="true" />
         <div class="stat-item">
           <span class="stat-val">Open source</span>
           <span class="stat-label">Apache 2.0, full code on GitHub</span>
         </div>
-        <div class="stat-divider" aria-hidden="true" />
         <div class="stat-item">
           <span class="stat-val">Self-hosted</span>
           <span class="stat-label">Your data, your server, zero telemetry</span>
         </div>
-        <div class="stat-divider" aria-hidden="true" />
         <div class="stat-item">
           <span class="stat-val">1 command</span>
           <span class="stat-label">docker compose up -d and you're live</span>
@@ -1058,11 +1055,9 @@ const terminalLines = [
   max-width: 1100px;
   margin: 0 auto;
   padding: 36px 32px;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  justify-content: center;
-  gap: 0;
-  flex-wrap: wrap;
 }
 
 .stat-item {
@@ -1070,9 +1065,11 @@ const terminalLines = [
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 8px 48px;
+  padding: 8px 20px;
   gap: 4px;
 }
+/* Divider between neighbouring items in the same row */
+.stat-item + .stat-item { border-left: 1px solid rgba(255,255,255,0.25); }
 
 .stat-val {
   font-size: 1.45rem;
@@ -1088,17 +1085,16 @@ const terminalLines = [
   font-weight: 500;
 }
 
-.stat-divider {
-  width: 1px;
-  height: 40px;
-  background: rgba(255,255,255,0.25);
-  flex-shrink: 0;
+/* 2 × 2 below 900px: dividers only between the two columns */
+@media (max-width: 900px) {
+  .stats-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; padding: 32px 24px; }
+  .stat-item + .stat-item { border-left: none; }
+  .stat-item:nth-child(even) { border-left: 1px solid rgba(255,255,255,0.25); }
 }
-
-@media (max-width: 700px) {
-  .stats-inner { gap: 0; }
-  .stat-item { padding: 12px 24px; }
-  .stat-divider { display: none; }
+@media (max-width: 480px) {
+  .stats-inner { padding: 28px 12px; row-gap: 16px; }
+  .stat-item { padding: 6px 10px; }
+  .stat-val { font-size: 1.2rem; }
 }
 
 /* ── Hero trust line ─────────────────────────────────────────── */
@@ -1286,8 +1282,9 @@ const terminalLines = [
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.75);
-  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--brand);
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.28);
   border-radius: 999px;
   padding: 5px 16px;
   margin-bottom: 24px;
@@ -1304,12 +1301,12 @@ const terminalLines = [
 
 .cta-trust-item {
   font-size: 0.82rem;
-  color: rgba(255,255,255,0.7);
+  color: var(--vp-c-text-2);
   font-weight: 500;
 }
 
 .cta-trust-dot {
-  color: rgba(255,255,255,0.35);
+  color: var(--vp-c-text-3);
   font-size: 1rem;
 }
 
