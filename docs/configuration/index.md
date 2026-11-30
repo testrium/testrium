@@ -15,6 +15,7 @@ The tables below show what each setting does and the value it gets if you leave 
 | Variable | Default | Description |
 |---|---|---|
 | `APP_PORT` | `8080` (`80` in `.env.example`) | Port on your machine where Testrium is served |
+| `APP_BASE_URL` | `http://localhost:<APP_PORT>` | The address people open Testrium at, e.g. `https://testrium.example.com`. Used for links in emails. **Set this** when Testrium runs on a real domain. |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost` | Comma-separated addresses the browser may open Testrium from. **Add your server's address or domain** when you're not using `http://localhost`. |
 
 ## Database
@@ -47,11 +48,27 @@ There are no admin environment variables. On first start, Testrium opens a **set
 
 ## Email / SMTP
 
-Email is configured **per project in the app**, not with environment variables. An admin sets the SMTP server on each project card (see [Notifications](/features/notifications)). Test run emails use that project's server. Sign-up verification emails use the first project that has SMTP configured.
+There are three places to set an SMTP server. Testrium picks one per email:
 
-::: info MAIL_SMTP_* variables
-`.env.example` still lists `MAIL_SMTP_HOST`, `MAIL_SMTP_USERNAME` and `MAIL_SMTP_PASSWORD`, but the current version doesn't use them to send email. Leave them empty and use the per-project settings.
-:::
+| Email | SMTP used, in order |
+|---|---|
+| Sign-up verification | 1. **Settings** page (admin) → 2. `MAIL_SMTP_*` variables → 3. the first project with SMTP |
+| Test run assigned / completed | 1. the project's own SMTP → 2. **Settings** page (admin) → 3. `MAIL_SMTP_*` variables |
+
+If none is configured, Testrium skips the email.
+
+The easiest setup is to fill in the SMTP form on the admin **Settings** page (user menu → **Settings**). Use per-project SMTP only when a project needs a different mail server (see [Notifications](/features/notifications)).
+
+The variables below are a fallback, for when you'd rather keep SMTP out of the app. They're only used when the Settings page has no SMTP saved, and they need at least a host, username and password.
+
+| Variable | Default | Description |
+|---|---|---|
+| `MAIL_SMTP_HOST` | `smtp.gmail.com` | SMTP server |
+| `MAIL_SMTP_PORT` | `587` | SMTP port |
+| `MAIL_SMTP_USERNAME` | *(empty)* | Account that sends the email |
+| `MAIL_SMTP_PASSWORD` | *(empty)* | SMTP password or app password |
+| `MAIL_SMTP_FROM` | *(the username)* | From address |
+| `MAIL_SMTP_STARTTLS` | `true` | Use STARTTLS |
 
 ## Advanced settings
 
@@ -70,6 +87,7 @@ TESTRIUM_VERSION=latest
 
 # Port & access
 APP_PORT=80
+APP_BASE_URL=http://localhost
 CORS_ALLOWED_ORIGINS=http://localhost
 
 # Database

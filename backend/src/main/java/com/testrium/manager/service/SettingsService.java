@@ -58,11 +58,13 @@ public class SettingsService {
     }
 
     public String getSmtpHost()     { return get(SMTP_HOST, ""); }
-    public int    getSmtpPort()     { return Integer.parseInt(get(SMTP_PORT, "587")); }
+    public int    getSmtpPort() {
+        try { return Integer.parseInt(get(SMTP_PORT, "587").trim()); } catch (NumberFormatException e) { return 587; }
+    }
     public String getSmtpUsername() { return get(SMTP_USERNAME, ""); }
     public String getSmtpFrom()     { String f = get(SMTP_FROM, ""); return f.isBlank() ? getSmtpUsername() : f; }
     public boolean isSmtpTls()      { return "true".equalsIgnoreCase(get(SMTP_TLS, "true")); }
-    public boolean isConfigured()   { return !getSmtpUsername().isBlank() && !get(SMTP_PASSWORD, "").isBlank(); }
+    public boolean isConfigured()   { return !getSmtpHost().isBlank() && !getSmtpUsername().isBlank() && !get(SMTP_PASSWORD, "").isBlank(); }
 
     public String getSmtpPassword() {
         String enc = get(SMTP_PASSWORD, "");

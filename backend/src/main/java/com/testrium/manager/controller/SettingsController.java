@@ -5,6 +5,7 @@ package com.testrium.manager.controller;
 
 import com.testrium.manager.entity.User;
 import com.testrium.manager.repository.UserRepository;
+import com.testrium.manager.service.EmailService;
 import com.testrium.manager.service.SettingsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +24,9 @@ public class SettingsController {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private EmailService emailService;
 
     private boolean isAdmin(Authentication auth) {
         User user = userRepository.findByEmail(auth.getName()).orElse(null);
@@ -48,5 +52,21 @@ public class SettingsController {
                 body.get("tls")
         );
         return ResponseEntity.ok(Map.of("message", "Email settings saved"));
+    }
+
+    @PostMapping("/email/test")
+    public ResponseEntity<?> sendTestEmail(Authentication auth,
+                                           @RequestBody Map<String, String> body) {
+        if (!isAdmin(auth)) return ResponseEntity.status(403).body(Map.of("message", "Forbidden"));
+        String to = body.get("email");
+        if (to == null || to.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Email address is required"));
+        }
+        try {
+            emailService.sendTestEmailGlobal(to.trim());
+            return ResponseEntity.ok(Map.of("message", "Test email sent to " + to.trim()));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+        }
     }
 }

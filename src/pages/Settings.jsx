@@ -110,7 +110,7 @@ export default function Settings() {
 
           <div className="px-6 py-5 space-y-4">
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Configure outgoing email for test run notifications. Leave blank to disable email.
+              The default mail server for Testrium. It sends sign-up verification emails, and test run notifications for projects that have no SMTP of their own. Leave blank to fall back to the MAIL_SMTP_* environment variables.
             </p>
 
             <div className="grid grid-cols-2 gap-4">

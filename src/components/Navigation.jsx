@@ -6,7 +6,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { projectMembersAPI } from '../services/api';
 import { Button } from './ui/Button';
-import { Home, FileText, Layers, LogOut, Play, BarChart3, Package, TrendingUp, Menu, X, KeyRound, ChevronDown, BookOpen, Users, UserCircle } from 'lucide-react';
+import { Home, FileText, Layers, LogOut, Play, BarChart3, Package, TrendingUp, Menu, X, KeyRound, ChevronDown, BookOpen, Users, UserCircle, Settings } from 'lucide-react';
 
 export default function Navigation() {
   const { user, logout } = useAuth();
@@ -160,6 +160,15 @@ export default function Navigation() {
                     <KeyRound className="h-4 w-4 text-blue-500" />
                     Change Password
                   </button>
+                  {user?.role === 'ADMIN' && (
+                    <button
+                      onClick={() => { setUserMenuOpen(false); navigate('/settings'); }}
+                      className="w-full flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                    >
+                      <Settings className="h-4 w-4 text-blue-500" />
+                      Settings
+                    </button>
+                  )}
                   <div className="border-t border-gray-100 dark:border-gray-700" />
                   <button
                     onClick={() => { setUserMenuOpen(false); logout(); }}
@@ -239,6 +248,16 @@ export default function Navigation() {
                 <KeyRound className="mr-2 h-4 w-4" />
                 Change Password
               </Button>
+              {user?.role === 'ADMIN' && (
+                <Button
+                  variant="outline"
+                  onClick={() => { setMobileMenuOpen(false); navigate('/settings'); }}
+                  className="w-full justify-center mb-2"
+                >
+                  <Settings className="mr-2 h-4 w-4" />
+                  Settings
+                </Button>
+              )}
               <Button
                 variant="outline"
                 onClick={logout}

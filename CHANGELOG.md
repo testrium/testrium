@@ -12,10 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Unknown URLs now show a 404 page instead of redirecting to the dashboard
 - Docs site: new Notifications and Roles & Permissions pages; tags, Excel export, cloning and editing runs, and the cross-project Overview are now documented
+- `APP_BASE_URL` setting for links in emails; `MAIL_SMTP_PORT`, `MAIL_SMTP_FROM` and `MAIL_SMTP_STARTTLS` are now passed through `docker-compose.yml`
+- Admin **Settings** page is now reachable from the user menu, and its **Send Test Email** button works
 
 ### Changed
 - Docs site brought up to date with 2.x: setup steps match the README (default port 80, CORS for servers, version pinning), the configuration reference matches what the app reads, and the API page shows the correct bulk-update request
 - Docs site uses the new Testrium logo and favicon, and shares with a link-preview image; the nav version is read from `package.json`
+
+### Fixed
+- Global SMTP settings (admin Settings page, then `MAIL_SMTP_*` variables) are now used to send email. Verification emails use them first; test run emails fall back to them when a project has no SMTP of its own
+- Verification email links no longer point at `http://localhost:5173`
 
 ---
 
