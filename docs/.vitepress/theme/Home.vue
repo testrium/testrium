@@ -192,7 +192,18 @@ const terminalLines = [
           :style="{ transform: `translate(${mouseX * 0.35}px, ${mouseY * 0.35}px)` }"
         >
           <div class="hero-glow" aria-hidden="true" />
-          <img :src="withBase('/hero.png')" alt="Testrium dashboard" class="hero-img" />
+          <div class="hero-frame">
+            <div class="hero-frame-bar" aria-hidden="true">
+              <span /><span /><span />
+            </div>
+            <img
+              :src="withBase('/screenshots/dashboard.png')"
+              alt="The Testrium dashboard: shortcuts to test cases, modules and test data, project totals, and the project list"
+              class="hero-img"
+              width="1838"
+              height="922"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -660,25 +671,22 @@ const terminalLines = [
 .hero-section {
   background: radial-gradient(ellipse 80% 50% at 50% -5%, rgba(99,102,241,0.13) 0%, transparent 70%),
               var(--vp-c-bg);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
 }
 
 .hero-inner {
   position: relative;
   z-index: 1;
-  max-width: 1100px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 100px 32px 80px;
+  padding: 56px 32px 72px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 72px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
   align-items: center;
 }
-@media (max-width: 768px) {
-  .hero-inner { grid-template-columns: 1fr; padding: 80px 24px 60px; gap: 48px; }
-  .hero-visual { order: -1; }
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; padding: 40px 16px 56px; gap: 40px; }
+  .hero-text { max-width: 640px; }
 }
 
 /* Badge */
@@ -742,11 +750,34 @@ const terminalLines = [
   animation: fadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
 }
 
+/* Browser-window frame around the real dashboard screenshot */
+.hero-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--vp-c-bg-alt);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.2), 0 0 0 1px rgba(99,102,241,0.22);
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-frame-bar {
+  display: flex;
+  gap: 7px;
+  padding: 11px 14px;
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.hero-frame-bar span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.hero-frame-bar span:nth-child(2) { background: #febc2e; }
+.hero-frame-bar span:nth-child(3) { background: #28c840; }
+
 .hero-img {
   width: 100%;
-  border-radius: 18px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.2), 0 0 0 1px rgba(99,102,241,0.18);
-  animation: float 6s ease-in-out infinite;
+  height: auto;
   display: block;
 }
 
