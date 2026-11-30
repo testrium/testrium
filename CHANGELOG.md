@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Unknown URLs now show a 404 page instead of redirecting to the dashboard
+- Docs site: new Notifications and Roles & Permissions pages; tags, Excel export, cloning and editing runs, and the cross-project Overview are now documented
+
+### Changed
+- Docs site brought up to date with 2.x: setup steps match the README (default port 80, CORS for servers, version pinning), the configuration reference matches what the app reads, and the API page shows the correct bulk-update request
+- Docs site uses the new Testrium logo and favicon, and shares with a link-preview image; the nav version is read from `package.json`
 
 ---
 

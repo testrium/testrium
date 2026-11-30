@@ -13,7 +13,6 @@ When test data is scattered across scripts, spreadsheets, and config files it be
 | `KEY_VALUE` | Simple credential pairs, config values |
 | `JSON` | Structured request payloads, user profiles |
 | `CSV` | Data-driven test inputs |
-| `XML` | Legacy system test data |
 
 ## Environments
 
@@ -21,7 +20,7 @@ Each test data entry is tagged to an environment:
 
 `DEV` · `QA` · `STAGING` · `PROD`
 
-This means you can store the same logical data (e.g. "Login Credentials") with different values for each environment — and your automation scripts just pass the environment name at runtime.
+This means you can store the same logical data (e.g. "Login Credentials") with different values for each environment. Your automation scripts just pass the environment name at runtime.
 
 ## Using Test Data in Automation
 

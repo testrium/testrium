@@ -5,6 +5,7 @@ on:
     branches: [master]
     paths:
       - 'docs/**'
+      - 'package.json' # the docs nav shows the app version from here
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 

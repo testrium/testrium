@@ -1,23 +1,23 @@
 # Features Overview
 
-Testrium covers the full test management lifecycle — from writing test cases to reporting results.
+Testrium covers the whole test management lifecycle, from writing test cases to reporting results.
 
 ## Core Features
 
 | Feature | Description |
 |---|---|
-| [Test Case Management](/features/test-cases) | Create, organize, and maintain test cases |
-| [Test Run Execution](/features/test-runs) | Execute tests and track results in real time |
-| [Bulk Operations](/features/bulk-operations) | Update multiple test results at once |
-| [JIRA Integration](/features/jira-integration) | File bugs from failed executions |
-| [Test Data Management](/features/test-data) | Environment-specific test data store |
-| [Reports & Analytics](/features/reports) | PDF/Excel reports with charts and trends |
+| [Test Case Management](/features/test-cases) | Write, tag, organize, import and export test cases |
+| [Test Run Execution](/features/test-runs) | Run tests, track progress live, and clone runs for the next sprint |
+| [Bulk Operations](/features/bulk-operations) | Update many test results at once |
+| [JIRA Integration](/features/jira-integration) | File a bug from a failed test |
+| [Test Data Management](/features/test-data) | Store test data per environment for your automation |
+| [Reports & Analytics](/features/reports) | Run reports, PDF and Excel exports, and the cross-project Overview |
+| [Notifications](/features/notifications) | Email, Slack and Microsoft Teams alerts when runs are assigned or completed |
+| [Roles & Permissions](/features/roles) | Admins, leads and members, each seeing only their projects |
 
 ## Platform Features
 
-- **Role-Based Access** — Admin and User roles with project-level permissions
-- **Dark Mode** — Full dark mode support across the UI
-- **Automation API** — REST endpoints for Selenium, RestAssured, and Playwright
-- **Bulk Import** — Import test cases from Excel or CSV files
-- **Project Management** — Multi-project support with team members
-- **Application & Module Hierarchy** — Organize tests by application and module
+- **Automation API**: REST endpoints for Selenium, Playwright, RestAssured and any CI pipeline ([API reference](/api/))
+- **Projects, applications and modules**: organize tests in a clear hierarchy
+- **Dark mode** across the whole app
+- **Self-hosted**: your data stays on your server, with no telemetry

@@ -1,20 +1,42 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
+
+// Read the app version from the root package.json so the nav label never goes stale.
+const { version } = JSON.parse(
+  readFileSync(new URL('../../package.json', import.meta.url), 'utf-8')
+)
+
+const siteUrl = 'https://testrium.github.io/testrium/'
+const ogTitle = 'Testrium — Open-source test case management'
+const ogDescription = 'A free, self-hosted TestRail alternative for QA teams. Test cases, runs, reports, Jira, Slack/Teams and an automation API — up with one docker compose command.'
 
 export default defineConfig({
   title: 'Testrium',
-  description: 'The open-source test case management system built for QA teams.',
+  description: 'Open-source, self-hosted test case management for QA teams. A free TestRail alternative.',
   base: '/testrium/',
   ignoreDeadLinks: [/^http:\/\/localhost/],
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/testrium/favicon.svg' }],
-    ['meta', { name: 'theme-color', content: '#6366f1' }],
-    ['meta', { property: 'og:title', content: 'Testrium — Test Case Management for QA Teams' }],
-    ['meta', { property: 'og:description', content: 'Plan, execute, and report on test cases with ease. Open-source, self-hosted, Docker-ready.' }],
+    ['link', { rel: 'icon', href: '/testrium/favicon.ico', sizes: 'any' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/testrium/logo.png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/testrium/apple-touch-icon.png' }],
+    ['meta', { name: 'theme-color', content: '#4f46e5' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Testrium' }],
+    ['meta', { property: 'og:url', content: siteUrl }],
+    ['meta', { property: 'og:title', content: ogTitle }],
+    ['meta', { property: 'og:description', content: ogDescription }],
+    ['meta', { property: 'og:image', content: `${siteUrl}og-image.jpg` }],
+    ['meta', { property: 'og:image:width', content: '1280' }],
+    ['meta', { property: 'og:image:height', content: '640' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: ogTitle }],
+    ['meta', { name: 'twitter:description', content: ogDescription }],
+    ['meta', { name: 'twitter:image', content: `${siteUrl}og-image.jpg` }],
   ],
 
   themeConfig: {
-    logo: '/logo.svg',
+    logo: '/logo.png',
     siteTitle: 'Testrium',
 
     nav: [
@@ -24,7 +46,7 @@ export default defineConfig({
       { text: 'Configuration', link: '/configuration/' },
       { text: 'API', link: '/api/' },
       {
-        text: 'v1.7.0',
+        text: `v${version}`,
         items: [
           { text: 'Changelog', link: 'https://github.com/testrium/testrium/blob/master/CHANGELOG.md' },
           { text: 'Releases', link: 'https://github.com/testrium/testrium/releases' },
@@ -57,6 +79,8 @@ export default defineConfig({
             { text: 'JIRA Integration', link: '/features/jira-integration' },
             { text: 'Test Data Management', link: '/features/test-data' },
             { text: 'Reports & Analytics', link: '/features/reports' },
+            { text: 'Notifications', link: '/features/notifications' },
+            { text: 'Roles & Permissions', link: '/features/roles' },
           ]
         }
       ],
