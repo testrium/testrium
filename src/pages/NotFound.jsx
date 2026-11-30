@@ -1,13 +1,14 @@
 // Copyright 2025-2026 Mohammad Saddam Hossain and the Testrium contributors
 // SPDX-License-Identifier: Apache-2.0
 
-import React from 'react';
 import { Button } from "../components/ui/Button.jsx";
-import { LayoutDashboard, AlertTriangle } from "lucide-react";
+import { LayoutDashboard, AlertTriangle, LogIn } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext.jsx";
 
 export default function NotFound () {
     const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50
@@ -31,12 +32,22 @@ export default function NotFound () {
                 </p>
 
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <Button
-                        onClick={() => navigate("/dashboard")}
-                        className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
-                        <LayoutDashboard className="mr-2 h-4 w-4" />
-                        Back to Dashboard
-                    </Button>
+                    {
+                        isAuthenticated ?
+                            <Button
+                                onClick={() => navigate("/dashboard")}
+                                className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
+                                <LayoutDashboard className="mr-2 h-4 w-4" />
+                                Back to Dashboard
+                            </Button>
+                            :
+                            <Button
+                                onClick={() => navigate("/login")}
+                                className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
+                                <LogIn className="mr-2 h-4 w-4" />
+                                Go to Login
+                            </Button>
+                    }
                 </div>
             </main>
         </div>
