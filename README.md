@@ -67,7 +67,7 @@ To stop Testrium, run `docker compose down`. Your data stays in a Docker volume,
 | 🗂 **Overview** | KPIs and charts across all your projects, scoped to what each person can see. |
 | 🐞 **JIRA** | Create a JIRA bug straight from a failed test. |
 | 🔔 **Notifications** | Per-project email (SMTP) and Slack / Microsoft Teams alerts when runs are assigned or completed. |
-| 📥 **Import & export** | Bulk-import test cases from Excel, and export them back out. |
+| 📥 **Import & export** | Bulk-import test cases from Excel or CSV, including TestRail's CSV export ([coming from TestRail?](https://testrium.github.io/testrium/guide/testrail-alternative)), and export them back out. |
 | 🧪 **Test data** | Store test data per environment (DEV, QA, STAGING, PROD) and fetch it from your automation. |
 | 🤖 **Automation API** | A REST API for Selenium, Playwright, RestAssured and other frameworks. |
 | 🔐 **Roles** | Admins, leads and members, each with their own access. |

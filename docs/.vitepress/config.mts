@@ -65,6 +65,7 @@ export default defineConfig({
             { text: 'Introduction', link: '/guide/' },
             { text: 'Docker Setup', link: '/guide/docker-setup' },
             { text: 'Local Development', link: '/guide/local-dev' },
+            { text: 'Coming from TestRail', link: '/guide/testrail-alternative' },
           ]
         }
       ],

@@ -31,5 +31,8 @@ It gives your team one place to write test cases, run them in sprints, and see e
 ### I want to use Testrium
 → [Docker Setup](/guide/docker-setup). This is the recommended way to run it. It takes about 5 minutes, and you only need Docker.
 
+### I'm moving from TestRail
+→ [Coming from TestRail](/guide/testrail-alternative). An honest comparison, and how to import your TestRail CSV export.
+
 ### I want to develop or contribute
 → [Local Development](/guide/local-dev). This runs the backend and frontend separately with hot reload.
